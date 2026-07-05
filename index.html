@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fa" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Calculator</title>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0a0a0f">
+
+<style>
+body{
+    margin:0;
+    background:#000;
+    font-family:sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.calc{
+    width:100%;
+    max-width:420px;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+}
+
+.display{
+    height:30%;
+    background:#1c2230;
+    color:white;
+    display:flex;
+    align-items:flex-end;
+    justify-content:flex-end;
+    padding:20px;
+    font-size:40px;
+}
+
+.body{
+    display:flex;
+    height:70%;
+}
+
+.numbers{
+    width:75%;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+}
+
+.numbers button{
+    border:none;
+    font-size:28px;
+    color:#ccc;
+    background:#000;
+}
+
+.ops{
+    width:25%;
+    display:flex;
+    flex-direction:column;
+    background:#1c2230;
+}
+
+.ops button{
+    flex:1;
+    border:none;
+    color:#ccc;
+    font-size:20px;
+    background:#1c2230;
+}
+
+.equal{
+    background:#2d8fd5 !important;
+    color:white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="calc">
+
+<div class="display" id="display">0</div>
+
+<div class="body">
+
+<div class="numbers">
+<button onclick="add('7')">7</button>
+<button onclick="add('8')">8</button>
+<button onclick="add('9')">9</button>
+
+<button onclick="add('4')">4</button>
+<button onclick="add('5')">5</button>
+<button onclick="add('6')">6</button>
+
+<button onclick="add('1')">1</button>
+<button onclick="add('2')">2</button>
+<button onclick="add('3')">3</button>
+
+<button onclick="add('0')">0</button>
+<button onclick="add('.')">.</button>
+<button class="equal" onclick="calc()">=</button>
+</div>
+
+<div class="ops">
+<button onclick="back()">DEL</button>
+<button onclick="add('/')">÷</button>
+<button onclick="add('*')">×</button>
+<button onclick="add('-')">−</button>
+<button onclick="add('+')">+</button>
+</div>
+
+</div>
+</div>
+
+<script>
+const d = document.getElementById("display");
+
+function add(v){
+    if(d.innerText === "0") d.innerText = "";
+    d.innerText += v;
+}
+
+function back(){
+    d.innerText = d.innerText.slice(0,-1) || "0";
+}
+
+function calc(){
+    try{
+        d.innerText = Function("return " + d.innerText)();
+    }catch{
+        d.innerText = "Error";
+    }
+}
+
+/* Service Worker */
+if("serviceWorker" in navigator){
+    navigator.serviceWorker.register("service-worker.js");
+}
+</script>
+
+</body>
+</html>
